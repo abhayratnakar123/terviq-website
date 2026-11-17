@@ -20,6 +20,12 @@ export type Project = {
   challenge: string;
   contributions: { title: string; detail: string }[];
   engineeringHighlights: string[];
+  /** Public URL of the live product, shown as "Visit live site". */
+  liveUrl?: string;
+  /** Real screenshot in /public. Without one, an illustrative visual is used. */
+  image?: { src: string; alt: string };
+  /** Optional label such as "Concept project" shown next to the category. */
+  tag?: string;
 };
 
 export const projects: Project[] = [
@@ -147,6 +153,124 @@ export const projects: Project[] = [
       "Audit event catalogue",
       "Time-zone-aware scheduling",
       "Automated test coverage with Jest",
+    ],
+  },
+  {
+    slug: "legacee",
+    name: "Legacee",
+    category: "Fitness & Wellness Website",
+    tag: "Concept project",
+    summary:
+      "A premium, conversion-focused website for a gym, dance studio and spa, designed to turn local searches into free-trial bookings.",
+    published: true,
+    liveUrl: "https://legacee-web.vercel.app/",
+    image: {
+      src: "/work/legacee.png",
+      alt: "Legacee website homepage with the headline 'Where champions train' and a coaches panel",
+    },
+    scope: ["Web Design", "Front-End Development", "Local SEO"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Vercel"],
+    overview:
+      "Legacee Gyms & Spa is a premium fitness, dance and wellness venue in Chandigarh. We designed and built a website that presents its champion coaches, programmes and facilities with the polish of a premium brand.",
+    challenge:
+      "Most gym visitors decide quickly and on mobile. The site needed to build trust in seconds, help visitors find the right programme, and make booking a trial effortless, while ranking for competitive local searches.",
+    contributions: [
+      {
+        title: "Brand-led design system",
+        detail:
+          "A bold editorial visual language with expressive typography, a signature accent colour and consistent, reusable components.",
+      },
+      {
+        title: "Program finder quiz",
+        detail:
+          "An interactive quiz that recommends the right programme based on a visitor's goals, guiding them towards a trial booking.",
+      },
+      {
+        title: "Frictionless enquiries",
+        detail:
+          "WhatsApp-first booking with pre-filled messages, plus a floating enquiry button available on every screen.",
+      },
+      {
+        title: "Rich media storytelling",
+        detail:
+          "Video reels, a facility gallery, coach profiles and transformation stories, with smooth scroll-triggered motion.",
+      },
+      {
+        title: "Plans & visit information",
+        detail:
+          "Clear membership plan comparisons, opening hours and an embedded map with directions.",
+      },
+      {
+        title: "Local SEO foundations",
+        detail:
+          "Location-targeted metadata, structured data, sitemap, robots rules and generated social-share images.",
+      },
+    ],
+    engineeringHighlights: [
+      "Next.js App Router",
+      "Mobile-first responsive design",
+      "Framer Motion animations",
+      "Interactive program quiz",
+      "Structured data for local search",
+      "Optimised images and video",
+    ],
+  },
+  {
+    slug: "shred-house",
+    name: "Shred House",
+    category: "Gym Website",
+    summary:
+      "A high-energy website for a strength and conditioning gym, built around video, clear membership plans and one-tap trial bookings.",
+    published: true,
+    liveUrl: "https://shred-house-web.vercel.app/",
+    image: {
+      src: "/work/shred-house.png",
+      alt: "Shred House website homepage with the headline 'Built in Mohali. Built different.'",
+    },
+    scope: ["Web Design", "Front-End Development", "Local SEO"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Vercel"],
+    overview:
+      "Shred House is a strength and fitness gym in Mohali. We designed and built a bold, video-led website that captures the gym's energy and turns visitors into trial members.",
+    challenge:
+      "The gym's atmosphere is its biggest selling point, which is hard to convey on a static page. The site needed to feel as intense as the gym itself while staying fast on mobile networks and easy to act on.",
+    contributions: [
+      {
+        title: "Video-led hero",
+        detail:
+          "A full-screen background video and oversized condensed typography that communicate the brand's intensity instantly.",
+      },
+      {
+        title: "Conversion-focused structure",
+        detail:
+          "A clear path from programmes and classes to plans and a free-trial call-to-action, repeated at key points on the page.",
+      },
+      {
+        title: "WhatsApp booking",
+        detail:
+          "One-tap WhatsApp enquiries with pre-filled messages and a persistent floating button.",
+      },
+      {
+        title: "Community & proof",
+        detail:
+          "Trainer profiles, transformation stories, a gallery, reels and reviews linked to the gym's Google listing.",
+      },
+      {
+        title: "Visit & directions",
+        detail: "Opening hours, location details and an embedded Google Map for easy directions.",
+      },
+      {
+        title: "Local SEO foundations",
+        detail:
+          "Location-targeted metadata, structured data, sitemap and social-share images to support local search visibility.",
+      },
+    ],
+    engineeringHighlights: [
+      "Next.js App Router",
+      "Background video optimisation",
+      "Framer Motion animations",
+      "Mobile-first responsive design",
+      "Structured data for local search",
+      "Deployed on Vercel",
     ],
   },
 ];

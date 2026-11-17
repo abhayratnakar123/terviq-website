@@ -1,18 +1,57 @@
+import Image from "next/image";
 import { BadgeCheck, Bell, CalendarDays, Car, MapPin, ShieldCheck } from "lucide-react";
 
+import type { Project } from "@/lib/content/projects";
 import { cn } from "@/lib/utils";
 
 /**
- * Illustrative product-style visuals for case studies. They are deliberately
- * abstract (no real screenshots, names or data) so nothing is misrepresented.
+ * Case study visual. Projects with a real screenshot render it inside a browser
+ * frame. Otherwise an abstract, illustrative visual is shown (no real names
+ * or data) so nothing is misrepresented.
  */
-export function ProjectVisual({ slug, className }: { slug: string; className?: string }) {
+export function ProjectVisual({
+  project,
+  className,
+  priority = false,
+}: {
+  project: Pick<Project, "slug" | "image" | "liveUrl">;
+  className?: string;
+  priority?: boolean;
+}) {
+  if (project.image) {
+    const host = project.liveUrl ? new URL(project.liveUrl).host : "";
+    return (
+      <div className={cn("relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#1a1a18] sm:aspect-[16/11]", className)}>
+        <div className="flex h-9 items-center gap-2 border-b border-white/10 bg-[#232321] px-4">
+          <span className="size-2.5 rounded-full bg-white/20" />
+          <span className="size-2.5 rounded-full bg-white/20" />
+          <span className="size-2.5 rounded-full bg-white/20" />
+          {host && (
+            <span className="mx-auto truncate rounded-md bg-white/5 px-3 py-0.5 font-mono text-[11px] text-white/50">
+              {host}
+            </span>
+          )}
+        </div>
+        <div className="relative h-[calc(100%-2.25rem)]">
+          <Image
+            src={project.image.src}
+            alt={project.image.alt}
+            fill
+            priority={priority}
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            className="object-cover object-top"
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       aria-hidden="true"
       className={cn("relative aspect-[4/3] w-full overflow-hidden rounded-2xl sm:aspect-[16/11]", className)}
     >
-      {slug === "ridejoy" ? <RideJoyVisual /> : slug === "guardianflow" ? <GuardianFlowVisual /> : null}
+      {project.slug === "ridejoy" ? <RideJoyVisual /> : project.slug === "guardianflow" ? <GuardianFlowVisual /> : null}
       <span className="absolute right-4 bottom-4 rounded-full bg-black/40 px-2.5 py-1 font-mono text-[10px] tracking-wider text-white/80 uppercase backdrop-blur">
         Illustrative
       </span>

@@ -23,7 +23,7 @@ export default function WorkPage() {
             Case studies in <em>thoughtful</em> engineering
           </>
         }
-        description="Selected platforms we have contributed engineering to. Each case study focuses on the technical challenges involved and the engineering work we delivered."
+        description="Selected platforms and websites we have contributed to, from backend systems and real-time products to conversion-focused websites for local businesses."
       />
 
       <Section className="theme-ink grain">
@@ -39,7 +39,7 @@ export default function WorkPage() {
           )}
           <p className="mt-24 border-t border-border pt-8 text-sm text-muted-foreground">
             Product names and trademarks belong to their respective owners. Case studies describe our
-            engineering contributions and are shared with permission. Visuals are illustrative.
+            contributions and are shared with permission. Visuals for platform projects are illustrative.
           </p>
         </Container>
       </Section>

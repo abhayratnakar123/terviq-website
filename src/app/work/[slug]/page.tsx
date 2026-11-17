@@ -51,7 +51,10 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           <dl className="mt-12 grid animate-rise gap-8 border-t border-border pt-8 [animation-delay:150ms] sm:grid-cols-2 lg:grid-cols-12">
             <div className="lg:col-span-3">
               <dt className="label">Category</dt>
-              <dd className="mt-3 text-lg">{project.category}</dd>
+              <dd className="mt-3 text-lg">
+                {project.category}
+                {project.tag && <span className="mt-2 block text-sm text-muted-foreground">{project.tag}</span>}
+              </dd>
             </div>
             <div className="lg:col-span-4">
               <dt className="label">Our scope</dt>
@@ -73,7 +76,19 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             </div>
           </dl>
 
-          <ProjectVisual slug={project.slug} className="mt-16 aspect-[4/3] sm:aspect-[21/10]" />
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-10 inline-flex items-center gap-2 border-b border-foreground/30 pb-1 text-[15px] font-medium transition-colors hover:border-signal"
+            >
+              Visit live site <ArrowUpRight className="size-4" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          )}
+
+          <ProjectVisual project={project} priority className="mt-12 aspect-[4/3] sm:aspect-[16/9]" />
         </Container>
       </section>
 
@@ -135,8 +150,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             ))}
           </ul>
           <p className="text-sm text-muted-foreground lg:col-span-8 lg:col-start-5">
-            {project.name} is a product of its respective owner. This case study describes the engineering
-            work we contributed and is shared with permission. Visuals are illustrative.
+            {project.name} is a product of its respective owner. This case study describes the work we
+            contributed and is shared with permission.{" "}
+            {project.image ? "Screenshot taken from the live site." : "Visuals are illustrative."}
           </p>
         </Container>
       </Section>

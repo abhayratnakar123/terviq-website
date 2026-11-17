@@ -16,14 +16,17 @@ export function ProjectFeature({ project, index, reverse = false }: { project: P
         className={cn("block overflow-hidden rounded-2xl lg:col-span-7", reverse && "lg:order-2")}
       >
         <div className="transition-transform duration-700 ease-out group-hover:scale-[1.02]">
-          <ProjectVisual slug={project.slug} />
+          <ProjectVisual project={project} />
         </div>
       </Link>
 
       <div className={cn("lg:col-span-5", reverse && "lg:order-1")}>
-        <p className="label flex items-center gap-3">
+        <p className="label flex flex-wrap items-center gap-x-3 gap-y-2">
           <span className="text-foreground">({String(index + 1).padStart(2, "0")})</span>
           {project.category}
+          {project.tag && (
+            <span className="rounded-full border border-border px-2 py-0.5 text-[10px]">{project.tag}</span>
+          )}
         </p>
         <h3 className="display mt-5 text-5xl sm:text-6xl">
           <Link href={`/work/${project.slug}`} className="transition-colors hover:text-signal">
@@ -36,12 +39,25 @@ export function ProjectFeature({ project, index, reverse = false }: { project: P
             <Badge key={s}>{s}</Badge>
           ))}
         </div>
-        <Link
-          href={`/work/${project.slug}`}
-          className="mt-8 inline-flex items-center gap-2 border-b border-foreground/30 pb-1 text-[15px] font-medium transition-colors hover:border-signal"
-        >
-          Read case study <ArrowUpRight className="size-4" />
-        </Link>
+        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Link
+            href={`/work/${project.slug}`}
+            className="inline-flex items-center gap-2 border-b border-foreground/30 pb-1 text-[15px] font-medium transition-colors hover:border-signal"
+          >
+            Read case study <ArrowUpRight className="size-4" />
+          </Link>
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border-b border-transparent pb-1 text-[15px] text-muted-foreground transition-colors hover:border-signal hover:text-foreground"
+            >
+              Visit live site <ArrowUpRight className="size-4" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );
