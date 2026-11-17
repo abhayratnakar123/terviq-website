@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" font-family="'Inter Tight', Inter, 'Helvetica Neue', Arial, sans-serif">
+  <rect x="4" y="4" width="40" height="40" rx="10" fill="#F3F1EC"/>
+  <path d="M13.4 14h21.2v5.75h-7.75V38.6h-5.75V19.75H13.4z" fill="#0E0E0D"/>
+  <rect x="29.25" y="32.9" width="5.4" height="5.7" rx="1" fill="#FF4F1A"/>
+  <text x="56" y="29" font-size="26" font-weight="600" letter-spacing="-1.04" fill="#F3F1EC">Terviq</text>
+  <text x="57" y="42" font-size="8" font-family="'JetBrains Mono', ui-monospace, monospace" letter-spacing="2.4" fill="#A29E96">TECHNOLOGIES</text>
+</svg>

@@ -1,65 +1,51 @@
-import { CalendarClock, Globe2, Lock, Mail } from "lucide-react";
-
 import { Container, Section } from "@/components/layout/container";
 import { ContactForm } from "@/components/sections/contact-form";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { siteConfig } from "@/lib/site";
 
 const points = [
-  {
-    icon: CalendarClock,
-    title: "Free introductory call",
-    description: "A focused conversation about your goals, with no obligation.",
-  },
-  {
-    icon: Lock,
-    title: "Confidential by default",
-    description: "Happy to sign an NDA before discussing project details.",
-  },
-  {
-    icon: Globe2,
-    title: "Working across time zones",
-    description: "US, UK, EU, Canada, Australia, New Zealand and beyond.",
-  },
+  ["Free introductory call", "A focused conversation about your goals, with no obligation."],
+  ["Confidential by default", "Happy to sign an NDA before discussing project details."],
+  ["Across time zones", "US, UK, EU, Canada, Australia, New Zealand and beyond."],
 ];
 
-export function ContactSection({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
+export function ContactSection({ headingAs = "h2", index = "07" }: { headingAs?: "h1" | "h2"; index?: string }) {
   return (
-    <Section id="contact">
-      <Container className="grid gap-14 lg:grid-cols-12">
+    <Section id="contact" className="border-t border-border">
+      <Container className="grid gap-16 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <SectionHeading
             as={headingAs}
-            eyebrow="Contact"
-            title="Let's work together"
+            index={index}
+            label="Contact"
+            title={
+              <>
+                Let&apos;s work <em>together</em>
+              </>
+            }
             description="Tell us what you're building. We'll review your enquiry and reply with thoughtful questions and clear next steps."
           />
 
-          <ul className="mt-10 space-y-6">
-            {points.map(({ icon: Icon, title, description }) => (
-              <li key={title} className="flex gap-4">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-white/[0.03] text-primary">
-                  <Icon className="size-4.5" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="font-medium">{title}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{description}</p>
-                </div>
-              </li>
+          <dl className="mt-12 border-t border-foreground">
+            {points.map(([title, description]) => (
+              <div key={title} className="grid gap-1 border-b border-border py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                <dt className="font-medium">{title}</dt>
+                <dd className="text-muted-foreground">{description}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
 
+          <p className="label mt-12">Prefer email?</p>
           <a
             href={`mailto:${siteConfig.email}`}
-            className="mt-10 inline-flex items-center gap-2.5 rounded-full border border-border px-5 py-2.5 text-sm transition-colors hover:border-primary/40 hover:text-primary"
+            className="mt-3 inline-block text-2xl font-medium tracking-tight underline decoration-foreground/25 underline-offset-8 transition-colors hover:decoration-signal"
           >
-            <Mail className="size-4" aria-hidden="true" />
-            Prefer email? {siteConfig.email}
+            {siteConfig.email}
           </a>
         </div>
 
-        <div className="relative lg:col-span-7">
-          <div className="rounded-3xl border border-border bg-card/50 p-6 sm:p-10">
+        <div className="lg:col-span-6 lg:col-start-7">
+          <div className="rounded-2xl border border-border bg-card p-6 shadow-[0_40px_80px_-50px_rgba(0,0,0,0.35)] sm:p-10">
             <ContactForm />
           </div>
         </div>

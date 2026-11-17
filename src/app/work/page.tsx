@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Container, Section } from "@/components/layout/container";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
-import { ProjectCard } from "@/components/sections/project-card";
+import { ProjectFeature } from "@/components/work/project-feature";
 import { publishedProjects } from "@/lib/content/projects";
 
 export const metadata: Metadata = {
@@ -17,25 +17,29 @@ export default function WorkPage() {
   return (
     <>
       <PageHero
-        eyebrow="Our work"
-        title="Case studies in thoughtful engineering"
+        label="Our work"
+        title={
+          <>
+            Case studies in <em>thoughtful</em> engineering
+          </>
+        }
         description="Selected platforms we have contributed engineering to. Each case study focuses on the technical challenges involved and the engineering work we delivered."
       />
 
-      <Section>
+      <Section className="theme-ink grain">
         <Container>
           {publishedProjects.length > 0 ? (
-            <div className="grid gap-6 lg:grid-cols-2">
-              {publishedProjects.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
+            <div className="space-y-24 sm:space-y-32">
+              {publishedProjects.map((project, i) => (
+                <ProjectFeature key={project.slug} project={project} index={i} reverse={i % 2 === 1} />
               ))}
             </div>
           ) : (
             <p className="text-center text-muted-foreground">Case studies are coming soon.</p>
           )}
-          <p className="mt-10 text-center text-sm text-muted-foreground">
-            Product names and trademarks belong to their respective owners. Case studies describe
-            our engineering contributions and are shared with permission.
+          <p className="mt-24 border-t border-border pt-8 text-sm text-muted-foreground">
+            Product names and trademarks belong to their respective owners. Case studies describe our
+            engineering contributions and are shared with permission. Visuals are illustrative.
           </p>
         </Container>
       </Section>

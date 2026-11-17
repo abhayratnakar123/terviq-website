@@ -4,29 +4,28 @@ import { whyChoose } from "@/lib/content/company";
 
 export function WhyChoose() {
   return (
-    <Section className="border-y border-border bg-[oklch(0.16_0.013_265)]">
-      <Container className="grid gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <div className="lg:sticky lg:top-32">
-            <SectionHeading
-              eyebrow="Why Terviq"
-              title="A partner you can rely on, not just a vendor"
-              description="We combine deep technical expertise with disciplined delivery, so you get software that works and a partnership that is easy to work with."
-            />
-          </div>
-        </div>
+    <Section className="border-t border-border bg-muted/60">
+      <Container>
+        <SectionHeading
+          index="05"
+          label="Why Terviq"
+          title={
+            <>
+              A partner, <em>not just</em> a vendor
+            </>
+          }
+          className="max-w-4xl"
+        />
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
-          {whyChoose.map(({ icon: Icon, title, description }) => (
+        <div className="mt-16 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          {whyChoose.map(({ title, description }, i) => (
             <div
               key={title}
-              className="group rounded-2xl border border-border bg-background/60 p-7 transition-colors hover:border-primary/30"
+              className="border-t border-foreground/80 pt-6 pb-12"
             >
-              <span className="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary">
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
-              <h3 className="mt-6 text-lg font-semibold tracking-tight">{title}</h3>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{description}</p>
+              <span className="font-mono text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-8 text-2xl font-medium tracking-[-0.03em]">{title}</h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{description}</p>
             </div>
           ))}
         </div>

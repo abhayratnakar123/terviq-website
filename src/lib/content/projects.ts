@@ -20,7 +20,6 @@ export type Project = {
   challenge: string;
   contributions: { title: string; detail: string }[];
   engineeringHighlights: string[];
-  accent: "blue" | "emerald";
 };
 
 export const projects: Project[] = [
@@ -31,7 +30,6 @@ export const projects: Project[] = [
     summary:
       "Backend and web platform engineering for an equestrian travel and booking platform connecting riders with hosts, venues and parks.",
     published: true,
-    accent: "emerald",
     scope: ["Backend Engineering", "Payment Integration", "Web Development", "API Integrations"],
     stack: [
       "NestJS",
@@ -96,7 +94,6 @@ export const projects: Project[] = [
     summary:
       "Backend engineering for a school dismissal and student safety platform covering pickups, custody rules, real-time alerts and audit trails.",
     published: true,
-    accent: "blue",
     scope: ["Backend Engineering", "Real-time Systems", "Custom Software"],
     stack: [
       "NestJS",

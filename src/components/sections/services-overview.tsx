@@ -1,69 +1,58 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import { Container, Section } from "@/components/layout/container";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { services } from "@/lib/content/services";
-import { cn } from "@/lib/utils";
 
 export function ServicesOverview() {
   return (
-    <Section id="services">
+    <Section id="services" className="border-t border-border">
       <Container>
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading
-            eyebrow="Our services"
-            title="End-to-end engineering for modern software products"
-            description="From product strategy to production support, our expertise covers the full lifecycle of building and scaling software, including AI-powered features."
+            index="02"
+            label="Our services"
+            title={
+              <>
+                What we <em>build</em>
+              </>
+            }
           />
-          <Button asChild variant="outline" className="self-start lg:self-auto">
-            <Link href="/services">
-              View all services <ArrowRight />
-            </Link>
-          </Button>
+          <p className="max-w-sm text-muted-foreground lg:text-right">
+            End-to-end engineering across the full product lifecycle, from first release to
+            long-term support.
+          </p>
         </div>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((service, i) => {
-            const Icon = service.icon;
-            const featured = service.slug === "ai-solutions";
-            return (
+        <ul className="mt-16 border-t border-foreground">
+          {services.map((service, i) => (
+            <li key={service.slug} className="border-b border-border">
               <Link
-                key={service.slug}
                 href={`/services#${service.slug}`}
-                className={cn(
-                  "group relative flex flex-col gap-5 bg-background p-7 transition-colors hover:bg-card",
-                  featured && "bg-[linear-gradient(160deg,oklch(0.65_0.19_262/0.12),transparent_60%)]",
-                )}
+                className="group grid grid-cols-[2.5rem_1fr_auto] items-start gap-x-4 gap-y-3 py-8 transition-colors sm:grid-cols-[4rem_1fr_auto] lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-10"
               >
-                <div className="flex items-center justify-between">
-                  <span className="grid size-11 place-items-center rounded-xl border border-border bg-white/[0.04] text-primary transition-colors group-hover:border-primary/40">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
-                  <span className="font-mono text-xs text-muted-foreground/70">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col gap-2.5">
-                  <h3 className="flex items-center gap-2 text-[17px] font-semibold tracking-tight">
-                    {service.title}
-                    {featured && (
-                      <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-medium tracking-wide text-primary uppercase">
-                        New
-                      </span>
-                    )}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{service.summary}</p>
-                </div>
-                <span className="inline-flex items-center gap-1 text-sm text-foreground/70 transition-colors group-hover:text-primary">
-                  Learn more
-                  <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <span className="pt-2 font-mono text-sm text-muted-foreground lg:col-span-1 lg:pt-0">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="text-[1.65rem] leading-tight font-medium tracking-[-0.035em] transition-transform duration-500 group-hover:translate-x-2 sm:text-4xl lg:col-span-5">
+                  {service.title}
+                  {service.slug === "ai-solutions" && (
+                    <span className="ml-3 inline-block -translate-y-1 rounded-full bg-signal px-2.5 py-0.5 align-middle font-mono text-[10px] font-medium tracking-wider text-ink uppercase">
+                      New
+                    </span>
+                  )}
+                </h3>
+                <p className="col-span-2 col-start-2 max-w-md text-[15px] leading-relaxed text-muted-foreground lg:col-span-5 lg:col-start-auto">
+                  {service.summary}
+                </p>
+                <span className="row-start-1 grid size-11 shrink-0 place-items-center justify-self-end rounded-full border border-border transition-all duration-300 group-hover:rotate-45 group-hover:border-signal group-hover:bg-signal group-hover:text-ink sm:size-12 lg:col-span-1 lg:row-start-auto">
+                  <ArrowUpRight className="size-5" aria-hidden="true" />
                 </span>
               </Link>
-            );
-          })}
-        </div>
+            </li>
+          ))}
+        </ul>
       </Container>
     </Section>
   );

@@ -1,34 +1,38 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Container, Section } from "@/components/layout/container";
-import { ProjectCard } from "@/components/sections/project-card";
 import { SectionHeading } from "@/components/sections/section-heading";
+import { ProjectFeature } from "@/components/work/project-feature";
 import { publishedProjects } from "@/lib/content/projects";
 
 export function SelectedWork() {
   if (publishedProjects.length === 0) return null;
 
   return (
-    <Section>
+    <Section className="theme-ink grain">
       <Container>
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-8 border-b border-border pb-14 lg:flex-row lg:items-end">
           <SectionHeading
-            eyebrow="Selected projects"
-            title="Engineering work across complex domains"
-            description="A look at platforms we have contributed engineering to, from marketplace bookings and payments to real-time safety systems."
+            index="03"
+            label="Selected projects"
+            title={
+              <>
+                Work that <em>holds up</em> in production
+              </>
+            }
           />
           <Button asChild variant="outline" className="self-start lg:self-auto">
             <Link href="/work">
-              View all work <ArrowRight />
+              All case studies <ArrowUpRight />
             </Link>
           </Button>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          {publishedProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+        <div className="mt-16 space-y-24 sm:mt-20 sm:space-y-32">
+          {publishedProjects.map((project, i) => (
+            <ProjectFeature key={project.slug} project={project} index={i} reverse={i % 2 === 1} />
           ))}
         </div>
       </Container>

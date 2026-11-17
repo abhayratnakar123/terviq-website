@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
 import { Logo } from "@/components/layout/logo";
-import { navItems } from "@/lib/site";
+import { navItems, siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
@@ -17,7 +17,7 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -31,31 +31,30 @@ export function SiteHeader() {
   }, [open]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const close = () => setOpen(false);
 
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled || open
-          ? "border-b border-border bg-background/80 backdrop-blur-xl"
-          : "border-b border-transparent",
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300",
+        scrolled || open ? "border-b border-border bg-background/85 backdrop-blur-lg" : "border-b border-transparent",
       )}
     >
-      <Container className="flex h-16 items-center justify-between gap-6 sm:h-18">
+      <Container className="flex h-[72px] items-center justify-between gap-6">
         <Logo />
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-1 rounded-full border border-border bg-white/[0.03] p-1">
+          <ul className="flex items-center gap-9">
             {navItems.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "rounded-full px-4 py-1.5 text-sm transition-colors",
+                    "relative py-2 text-[15px] transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-foreground after:transition-transform after:duration-300",
                     isActive(item.href)
-                      ? "bg-white/[0.08] text-foreground"
-                      : "text-muted-foreground hover:text-foreground",
+                      ? "text-foreground after:scale-x-100"
+                      : "text-muted-foreground after:scale-x-0 hover:text-foreground hover:after:scale-x-100",
                   )}
                 >
                   {item.label}
@@ -65,52 +64,64 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Button asChild size="sm" className="hidden md:inline-flex">
-            <Link href="/contact" onClick={() => setOpen(false)}>
-              Discuss Your Project <ArrowRight />
+        <div className="flex items-center gap-3">
+          <Button asChild size="sm" className="hidden h-10 px-5 md:inline-flex">
+            <Link href="/contact">
+              Discuss Your Project <ArrowUpRight />
             </Link>
           </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
+          <button
+            type="button"
+            className="relative grid size-11 place-items-center md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </Button>
+            <span
+              className={cn(
+                "absolute h-[1.5px] w-6 bg-foreground transition-transform duration-300",
+                open ? "rotate-45" : "-translate-y-[4px]",
+              )}
+            />
+            <span
+              className={cn(
+                "absolute h-[1.5px] w-6 bg-foreground transition-transform duration-300",
+                open ? "-rotate-45" : "translate-y-[4px]",
+              )}
+            />
+          </button>
         </div>
       </Container>
 
       {open && (
-        <nav
-          id="mobile-nav"
-          aria-label="Mobile"
-          className="h-[calc(100dvh-4rem)] border-t border-border bg-background md:hidden"
-        >
-          <Container className="flex flex-col gap-1 py-6">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                onClick={() => setOpen(false)}
-                href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                className={cn(
-                  "rounded-xl px-4 py-3 text-lg font-medium",
-                  isActive(item.href) ? "bg-white/[0.06] text-foreground" : "text-muted-foreground",
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <Button asChild size="lg" className="mt-6">
-              <Link href="/contact" onClick={() => setOpen(false)}>
-                Discuss Your Project <ArrowRight />
-              </Link>
-            </Button>
+        <nav id="mobile-nav" aria-label="Mobile" className="h-[calc(100dvh-72px)] bg-background md:hidden">
+          <Container className="flex h-full flex-col pt-6 pb-10">
+            <ul className="divide-y divide-border border-y border-border">
+              {navItems.map((item, i) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={close}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                    className="flex items-baseline justify-between py-5"
+                  >
+                    <span className="text-4xl font-medium tracking-tight">{item.label}</span>
+                    <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto space-y-5">
+              <a href={`mailto:${siteConfig.email}`} className="block text-lg underline underline-offset-4">
+                {siteConfig.email}
+              </a>
+              <Button asChild size="lg" className="w-full">
+                <Link href="/contact" onClick={close}>
+                  Discuss Your Project <ArrowUpRight />
+                </Link>
+              </Button>
+            </div>
           </Container>
         </nav>
       )}

@@ -1,37 +1,36 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { Container, Section } from "@/components/layout/container";
+import { Container } from "@/components/layout/container";
 
 export function CtaBand({
-  title = "Let's build something reliable together.",
-  description = "Tell us about your product, your goals and your timeline. We'll respond with clear next steps.",
+  eyebrow = "Have a project in mind?",
+  title = (
+    <>
+      Let&apos;s build it <em>together.</em>
+    </>
+  ),
 }: {
-  title?: string;
-  description?: string;
+  eyebrow?: string;
+  title?: React.ReactNode;
 }) {
   return (
-    <Section className="py-16 sm:py-20">
-      <Container>
-        <div className="relative overflow-hidden rounded-[2rem] border border-primary/25 bg-[linear-gradient(135deg,oklch(0.65_0.19_262/0.22),oklch(0.18_0.014_265)_55%,oklch(0.8_0.13_205/0.12))] px-8 py-14 text-center sm:px-16 sm:py-20">
-          <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,#000,transparent_70%)]" />
-          <div className="relative mx-auto max-w-2xl">
-            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl">{title}</h2>
-            <p className="mt-5 text-lg text-pretty text-muted-foreground">{description}</p>
-            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button asChild size="lg">
-                <Link href="/contact">
-                  Let&apos;s work together <ArrowRight />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link href="/work">See our work</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
+    <section className="grain overflow-hidden bg-signal text-ink">
+      <Container className="py-24 sm:py-32">
+        <p className="font-mono text-xs tracking-[0.08em] uppercase">({eyebrow})</p>
+        <Link
+          href="/contact"
+          className="group mt-8 flex flex-col gap-10 sm:flex-row sm:items-end sm:justify-between"
+        >
+          <h2 className="display text-[clamp(3rem,9vw,8.5rem)] text-balance [&_em]:font-serif [&_em]:font-normal [&_em]:italic">
+            {title}
+          </h2>
+          <span className="grid size-24 shrink-0 place-items-center rounded-full bg-ink text-paper transition-transform duration-500 group-hover:rotate-45 sm:size-36">
+            <ArrowUpRight className="size-10 sm:size-14" aria-hidden="true" />
+            <span className="sr-only">Contact us</span>
+          </span>
+        </Link>
       </Container>
-    </Section>
+    </section>
   );
 }

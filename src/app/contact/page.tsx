@@ -11,11 +11,8 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="relative pt-20">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[520px]">
-        <div className="bg-grid mask-fade-b absolute inset-0" />
-      </div>
-      <ContactSection headingAs="h1" />
+    <div className="grain pt-12 sm:pt-16">
+      <ContactSection headingAs="h1" index="01" />
     </div>
   );
 }

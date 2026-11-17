@@ -5,24 +5,22 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/btn inline-flex shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full text-[15px] font-medium transition-[background-color,color,border-color,transform] duration-300 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg]:transition-transform [&_svg]:duration-300 hover:[&_svg]:translate-x-0.5",
   {
     variants: {
       variant: {
-        default:
-          "bg-primary text-primary-foreground shadow-[0_0_0_1px_rgba(255,255,255,0.08)_inset,0_8px_24px_-8px_var(--color-primary)] hover:bg-primary/90",
-        secondary:
-          "border border-border bg-secondary text-secondary-foreground hover:bg-secondary/70",
+        default: "bg-primary text-primary-foreground hover:bg-signal hover:text-ink",
+        accent: "bg-signal text-ink hover:bg-primary hover:text-primary-foreground",
         outline:
-          "border border-border bg-transparent text-foreground hover:border-foreground/30 hover:bg-white/5",
-        ghost: "text-muted-foreground hover:bg-white/5 hover:text-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+          "border border-foreground/25 bg-transparent text-foreground hover:border-foreground hover:bg-foreground hover:text-background",
+        ghost: "text-muted-foreground hover:text-foreground",
+        link: "rounded-none px-0 text-foreground underline decoration-foreground/30 underline-offset-[6px] hover:decoration-signal",
       },
       size: {
-        default: "h-10 px-5",
-        sm: "h-9 px-4",
-        lg: "h-12 px-7 text-[15px]",
-        icon: "size-10",
+        default: "h-11 px-6",
+        sm: "h-9 px-4 text-sm",
+        lg: "h-14 px-8 text-base",
+        icon: "size-11",
       },
     },
     defaultVariants: { variant: "default", size: "default" },

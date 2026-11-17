@@ -49,105 +49,140 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About Terviq"
-        title="We build software that businesses can depend on"
+        label="About Terviq"
+        title={
+          <>
+            We build software businesses can <em>depend on</em>
+          </>
+        }
         description="Terviq Technologies is a software development agency serving startups, SaaS businesses and technology companies across the United States, United Kingdom, Europe, Canada, Australia, New Zealand and beyond."
       />
 
-      <Section>
-        <Container className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionHeading eyebrow="Who we are" title="An engineering partner for ambitious products" />
-          </div>
-          <div className="space-y-6 text-[17px] leading-relaxed text-muted-foreground lg:col-span-7">
-            <p>
-              We exist to help businesses turn ideas into reliable software and keep that
-              software healthy as they grow. Our expertise spans SaaS product development, backend
-              engineering, full-stack web applications, payment systems, integrations and
-              production-ready AI.
-            </p>
-            <p>
-              We work best with teams who care about doing things properly: founders validating a
-              new product, SaaS companies scaling an existing platform, and technology businesses
-              that need dependable engineering capacity without compromising on quality.
-            </p>
-            <p className="text-foreground">
-              Our tagline sums up how we work: <em className="not-italic text-gradient font-medium">engineering products, delivering progress.</em>
-            </p>
-          </div>
-        </Container>
-      </Section>
-
-      <Section className="border-y border-border bg-[oklch(0.16_0.013_265)]">
-        <Container>
-          <SectionHeading align="center" eyebrow="Our values" title="What guides our work" />
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {values.map(({ icon: Icon, title, description }) => (
-              <div key={title} className="rounded-2xl border border-border bg-background/60 p-7">
-                <Icon className="size-6 text-primary" aria-hidden="true" />
-                <h3 className="mt-6 text-lg font-semibold tracking-tight">{title}</h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{description}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <Section>
-        <Container className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <SectionHeading
-              eyebrow="Engineering philosophy"
-              title="How we think about building software"
-            />
-          </div>
-          <div className="grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:col-span-8">
-            {philosophy.map((p, i) => (
-              <div key={p.title} className="bg-background p-8">
-                <span className="font-mono text-sm text-primary">0{i + 1}</span>
-                <h3 className="mt-4 text-lg font-semibold tracking-tight">{p.title}</h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{p.description}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
       <Section className="border-t border-border">
+        <Container className="grid gap-10 lg:grid-cols-12">
+          <p className="label lg:col-span-3">
+            <span className="text-foreground">(01)</span> Who we are
+          </p>
+          <div className="space-y-8 lg:col-span-9">
+            <p className="text-[1.75rem] leading-[1.25] font-medium tracking-[-0.025em] text-pretty sm:text-4xl">
+              We exist to help businesses turn ideas into reliable software, and to keep that software
+              healthy as they grow.
+            </p>
+            <div className="grid gap-8 text-lg leading-relaxed text-muted-foreground md:grid-cols-2">
+              <p>
+                Our expertise spans SaaS product development, backend engineering, full-stack web
+                applications, payment systems, integrations and production-ready AI.
+              </p>
+              <p>
+                We work best with teams who care about doing things properly: founders validating a new
+                product, SaaS companies scaling a platform, and technology businesses that need
+                dependable engineering capacity.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section className="border-t border-border bg-muted/60">
+        <Container>
+          <SectionHeading
+            index="02"
+            label="Our values"
+            title={
+              <>
+                What <em>guides</em> our work
+              </>
+            }
+          />
+          <div className="mt-16 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map(({ title, description }, i) => (
+              <div key={title} className="border-t border-foreground/80 pt-6 pb-10">
+                <span className="font-mono text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-8 text-2xl font-medium tracking-[-0.03em]">{title}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{description}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Section className="theme-ink grain">
         <Container className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHeading
-              eyebrow="Our approach to partnerships"
-              title="Long-term relationships, built on trust"
-              description="The best software comes from close collaboration. We aim to be the technology partner you keep coming back to."
+              index="03"
+              label="Engineering philosophy"
+              title={
+                <>
+                  How we think about <em>building software</em>
+                </>
+              }
             />
           </div>
-          <ol className="space-y-4 lg:col-span-7">
-            {partnership.map((item, i) => (
-              <li key={item} className="flex gap-5 rounded-2xl border border-border bg-card/40 p-6">
-                <span className="font-mono text-sm text-primary">0{i + 1}</span>
-                <p className="text-[16px] leading-relaxed">{item}</p>
+          <ol className="border-t border-foreground/80 lg:col-span-6 lg:col-start-7">
+            {philosophy.map((p, i) => (
+              <li key={p.title} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-border py-8">
+                <span className="font-serif text-3xl text-signal italic">{i + 1}</span>
+                <div>
+                  <h3 className="text-2xl font-medium tracking-[-0.03em]">{p.title}</h3>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">{p.description}</p>
+                </div>
               </li>
             ))}
           </ol>
         </Container>
       </Section>
 
-      <Process className="border-t border-border bg-[oklch(0.16_0.013_265)]" />
-
       <Section>
-        <Container className="max-w-4xl">
-          <SectionHeading align="center" eyebrow="FAQ" title="Common questions" />
-          <div className="mt-12 divide-y divide-border rounded-3xl border border-border bg-card/40">
+        <Container className="grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeading
+              index="04"
+              label="Our approach to partnerships"
+              title={
+                <>
+                  Long-term relationships, <em>built on trust</em>
+                </>
+              }
+              description="The best software comes from close collaboration. We aim to be the technology partner you keep coming back to."
+            />
+          </div>
+          <ol className="border-t border-foreground lg:col-span-6 lg:col-start-7">
+            {partnership.map((item, i) => (
+              <li key={item} className="flex gap-6 border-b border-border py-6">
+                <span className="font-mono text-sm leading-7 text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                <p className="text-lg leading-relaxed">{item}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </Section>
+
+      <Process index="05" />
+
+      <Section className="border-t border-border">
+        <Container className="grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeading
+              index="06"
+              label="FAQ"
+              title={
+                <>
+                  Common <em>questions</em>
+                </>
+              }
+            />
+          </div>
+          <div className="border-t border-foreground lg:col-span-6 lg:col-start-7">
             {faqs.map((f) => (
-              <details key={f.q} className="group p-6 sm:p-7">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium [&::-webkit-details-marker]:hidden">
+              <details key={f.q} className="group border-b border-border py-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-xl font-medium tracking-[-0.02em] [&::-webkit-details-marker]:hidden">
                   {f.q}
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border text-muted-foreground transition-transform group-open:rotate-45">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full border border-border text-lg transition-all duration-300 group-open:rotate-45 group-open:border-signal group-open:bg-signal">
                     +
                   </span>
                 </summary>
-                <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">{f.a}</p>
+                <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">{f.a}</p>
               </details>
             ))}
           </div>

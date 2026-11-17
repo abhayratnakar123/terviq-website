@@ -1,46 +1,39 @@
 import { cn } from "@/lib/utils";
 
 type Props = {
-  eyebrow?: string;
+  /** Small monospace label, e.g. "Services" renders as "(01) Services" when index is set */
+  label?: string;
+  index?: string;
   title: React.ReactNode;
   description?: React.ReactNode;
-  align?: "left" | "center";
   as?: "h1" | "h2";
   className?: string;
+  size?: "md" | "lg";
 };
 
-export function SectionHeading({
-  eyebrow,
-  title,
-  description,
-  align = "left",
-  as: Heading = "h2",
-  className,
-}: Props) {
+/**
+ * Editorial section header: a monospace index label above a large display title.
+ * Wrap words in <em> to render them in the serif italic accent face.
+ */
+export function SectionHeading({ label, index, title, description, as: Heading = "h2", className, size = "md" }: Props) {
   return (
-    <div
-      className={cn(
-        "flex max-w-3xl flex-col gap-4",
-        align === "center" && "mx-auto items-center text-center",
-        className,
-      )}
-    >
-      {eyebrow && (
-        <p className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.18em] text-primary uppercase">
-          <span className="h-px w-6 bg-primary/60" aria-hidden="true" />
-          {eyebrow}
+    <div className={cn("flex flex-col gap-6", className)}>
+      {label && (
+        <p className="label flex items-center gap-3">
+          {index && <span className="text-foreground">({index})</span>}
+          {label}
         </p>
       )}
       <Heading
         className={cn(
-          "font-semibold tracking-tight text-balance text-foreground",
-          Heading === "h1" ? "text-4xl sm:text-5xl lg:text-6xl" : "text-3xl sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]",
+          "display text-balance [&_em]:font-serif [&_em]:font-normal [&_em]:tracking-[-0.02em] [&_em]:italic",
+          size === "lg" ? "text-5xl sm:text-7xl lg:text-[6.5rem]" : "text-4xl sm:text-5xl lg:text-[4.25rem]",
         )}
       >
         {title}
       </Heading>
       {description && (
-        <p className="text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">{description}</p>
+        <p className="max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">{description}</p>
       )}
     </div>
   );

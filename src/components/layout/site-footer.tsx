@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { Container } from "@/components/layout/container";
-import { Logo } from "@/components/layout/logo";
+import { LogoMark } from "@/components/layout/logo";
 import { services } from "@/lib/content/services";
 import { navItems, siteConfig } from "@/lib/site";
 
@@ -12,43 +12,53 @@ export function SiteFooter() {
   const socials = Object.entries(siteConfig.socials).filter(([, href]) => Boolean(href));
 
   return (
-    <footer className="relative border-t border-border bg-[oklch(0.13_0.012_265)]">
-      <Container className="grid gap-12 py-16 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <Logo />
-          <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-muted-foreground">
-            {siteConfig.tagline} We build SaaS products, backend systems and AI-powered software
-            for ambitious businesses worldwide.
-          </p>
+    <footer className="theme-ink grain overflow-hidden">
+      <Container className="pt-24 sm:pt-32">
+        <div className="flex flex-col justify-between gap-10 border-b border-border pb-16 lg:flex-row lg:items-end">
+          <div>
+            <p className="label">(Start a project)</p>
+            <Link
+              href="/contact"
+              className="group mt-6 inline-flex items-center gap-4 text-5xl font-medium tracking-[-0.04em] sm:text-7xl"
+            >
+              Let&apos;s work <span className="font-serif font-normal italic">together</span>
+              <span className="grid size-12 place-items-center rounded-full bg-signal text-ink transition-transform duration-500 group-hover:rotate-45 sm:size-16">
+                <ArrowUpRight className="size-6 sm:size-8" />
+              </span>
+            </Link>
+          </div>
           <a
             href={`mailto:${siteConfig.email}`}
-            className="mt-6 inline-flex items-center gap-2 text-sm text-foreground hover:text-primary"
+            className="text-xl underline decoration-foreground/30 underline-offset-8 transition-colors hover:decoration-signal sm:text-2xl"
           >
-            <Mail className="size-4" />
             {siteConfig.email}
           </a>
         </div>
 
-        <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8">
-          <FooterColumn title="Company">
+        <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="max-w-xs text-muted-foreground">
+              A software development agency building SaaS products, backend systems and AI for
+              ambitious businesses worldwide.
+            </p>
+          </div>
+          <FooterColumn title="Navigate" className="lg:col-span-2">
             {navItems.map((item) => (
               <FooterLink key={item.href} href={item.href}>
                 {item.label}
               </FooterLink>
             ))}
           </FooterColumn>
-
-          <FooterColumn title="Services">
-            {services.slice(0, 6).map((s) => (
+          <FooterColumn title="Services" className="lg:col-span-3">
+            {services.map((s) => (
               <FooterLink key={s.slug} href={`/services#${s.slug}`}>
                 {s.title}
               </FooterLink>
             ))}
           </FooterColumn>
-
-          <FooterColumn title="Serving clients in">
+          <FooterColumn title="Serving" className="lg:col-span-3">
             {siteConfig.regions.map((r) => (
-              <li key={r} className="text-sm text-muted-foreground">
+              <li key={r} className="text-[15px] text-muted-foreground">
                 {r}
               </li>
             ))}
@@ -56,11 +66,24 @@ export function SiteFooter() {
         </div>
       </Container>
 
-      <Container className="flex flex-col gap-4 border-t border-border py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      {/* Oversized wordmark */}
+      <div aria-hidden="true" className="select-none">
+        <Container>
+          <div className="flex items-end gap-[2vw] border-t border-border pt-10">
+            <LogoMark className="size-[11vw] max-h-[150px] max-w-[150px] shrink-0" />
+            <span className="-mb-[0.2em] text-[20vw] leading-[0.8] font-semibold tracking-[-0.06em] text-foreground/[0.07] lg:text-[17rem]">
+              Terviq
+            </span>
+          </div>
+        </Container>
+      </div>
+
+      <Container className="flex flex-col gap-4 border-t border-border py-7 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {COPYRIGHT_YEAR} {siteConfig.name}. All rights reserved.
         </p>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
+          <span>{siteConfig.tagline}</span>
           <Link href="/privacy" className="hover:text-foreground">
             Privacy Policy
           </Link>
@@ -81,11 +104,19 @@ export function SiteFooter() {
   );
 }
 
-function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
+function FooterColumn({
+  title,
+  className,
+  children,
+}: {
+  title: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div>
-      <h2 className="text-xs font-semibold tracking-[0.14em] text-foreground/80 uppercase">{title}</h2>
-      <ul className="mt-5 space-y-3">{children}</ul>
+    <div className={className}>
+      <h2 className="label">{title}</h2>
+      <ul className="mt-6 space-y-3">{children}</ul>
     </div>
   );
 }
@@ -93,7 +124,7 @@ function FooterColumn({ title, children }: { title: string; children: React.Reac
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+      <Link href={href} className="text-[15px] text-muted-foreground transition-colors hover:text-foreground">
         {children}
       </Link>
     </li>

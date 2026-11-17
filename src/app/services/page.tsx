@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, CircleAlert } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -22,113 +22,107 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Our services"
-        title="Engineering capabilities for every stage of your product"
+        label="Our services"
+        title={
+          <>
+            Engineering for every <em>stage</em> of your product
+          </>
+        }
         description="We build, modernise and support software for startups, SaaS businesses and technology companies. Here is what we do, the technologies we use and the business problems we solve."
       >
-        <nav aria-label="Services" className="mt-10 flex flex-wrap gap-2">
-          {services.map((s) => (
-            <a
-              key={s.slug}
-              href={`#${s.slug}`}
-              className="rounded-full border border-border bg-white/[0.03] px-4 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
-            >
-              {s.title}
-            </a>
-          ))}
+        <nav aria-label="Jump to service">
+          <ol className="columns-2 gap-6 text-[15px]">
+            {services.map((s, i) => (
+              <li key={s.slug} className="mb-2 break-inside-avoid">
+                <a href={`#${s.slug}`} className="group flex gap-3 hover:text-foreground">
+                  <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
+                  <span className="text-muted-foreground transition-colors group-hover:text-foreground">{s.title}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
         </nav>
       </PageHero>
 
-      <Container className="divide-y divide-border">
-        {services.map((service, i) => {
-          const Icon = service.icon;
-          return (
-            <article
-              key={service.slug}
-              id={service.slug}
-              className="grid scroll-mt-28 gap-10 py-20 lg:grid-cols-12 lg:gap-16"
-            >
-              <div className="lg:col-span-5">
-                <div className="lg:sticky lg:top-32">
-                  <div className="flex items-center gap-4">
-                    <span className="grid size-12 place-items-center rounded-2xl border border-primary/30 bg-primary/10 text-primary">
-                      <Icon className="size-5.5" aria-hidden="true" />
-                    </span>
-                    <span className="font-mono text-sm text-muted-foreground">
-                      {String(i + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <h2 className="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">{service.title}</h2>
-                  <p className="mt-5 text-[17px] leading-relaxed text-muted-foreground">{service.description}</p>
-                  <div className="mt-7 flex flex-wrap gap-2">
-                    {service.technologies.map((t) => (
-                      <Badge key={t} variant="tech">
-                        {t}
-                      </Badge>
-                    ))}
-                  </div>
+      {services.map((service, i) => (
+        <section
+          key={service.slug}
+          id={service.slug}
+          className={i % 2 === 1 ? "scroll-mt-20 border-t border-border bg-muted/60" : "scroll-mt-20 border-t border-border"}
+        >
+          <Container className="grid gap-12 py-20 sm:py-28 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-5">
+              <div className="lg:sticky lg:top-28">
+                <p className="label">
+                  <span className="text-foreground">({String(i + 1).padStart(2, "0")})</span> Service
+                </p>
+                <h2 className="display mt-6 text-4xl sm:text-6xl">{service.title}</h2>
+                <div className="mt-8 flex flex-wrap gap-2">
+                  {service.technologies.map((t) => (
+                    <Badge key={t} variant="tech">
+                      {t}
+                    </Badge>
+                  ))}
                 </div>
-              </div>
-
-              <div className="grid gap-5 lg:col-span-7">
-                <div className="rounded-2xl border border-border bg-card/40 p-7">
-                  <h3 className="text-sm font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-                    Problems we solve
-                  </h3>
-                  <ul className="mt-5 space-y-3.5">
-                    {service.problems.map((p) => (
-                      <li key={p} className="flex gap-3 text-[15px] leading-relaxed">
-                        <CircleAlert className="mt-0.5 size-4.5 shrink-0 text-accent" aria-hidden="true" />
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="rounded-2xl border border-border bg-card/40 p-7">
-                  <h3 className="text-sm font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-                    What we deliver
-                  </h3>
-                  <ul className="mt-5 grid gap-3.5 sm:grid-cols-2">
-                    {service.deliverables.map((d) => (
-                      <li key={d} className="flex gap-3 text-[15px] leading-relaxed">
-                        <CheckCircle2 className="mt-0.5 size-4.5 shrink-0 text-success" aria-hidden="true" />
-                        {d}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <Button asChild variant="outline" className="justify-self-start">
+                <Button asChild variant="outline" className="mt-10">
                   <Link href="/contact">
-                    Discuss {service.title.toLowerCase()} <ArrowRight />
+                    Discuss this service <ArrowUpRight />
                   </Link>
                 </Button>
               </div>
-            </article>
-          );
-        })}
-      </Container>
+            </div>
 
-      <Section className="border-t border-border bg-[oklch(0.16_0.013_265)]">
+            <div className="lg:col-span-6 lg:col-start-7">
+              <p className="text-xl leading-relaxed text-pretty sm:text-2xl sm:leading-relaxed">{service.description}</p>
+
+              <h3 className="label mt-14">Problems we solve</h3>
+              <ul className="mt-5 border-t border-foreground">
+                {service.problems.map((p) => (
+                  <li key={p} className="flex gap-4 border-b border-border py-4 leading-relaxed">
+                    <span className="mt-2.5 size-1.5 shrink-0 rounded-[2px] bg-signal" aria-hidden="true" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+
+              <h3 className="label mt-14">What we deliver</h3>
+              <ul className="mt-5 grid border-t border-foreground sm:grid-cols-2 sm:gap-x-8">
+                {service.deliverables.map((d, j) => (
+                  <li key={d} className="flex gap-4 border-b border-border py-4 leading-relaxed">
+                    <span className="font-mono text-xs leading-7 text-muted-foreground">{String(j + 1).padStart(2, "0")}</span>
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Container>
+        </section>
+      ))}
+
+      <Section className="theme-ink grain">
         <Container>
           <SectionHeading
-            align="center"
-            eyebrow="How we engage"
-            title="Flexible engagement models"
+            label="How we engage"
+            title={
+              <>
+                Flexible <em>engagement</em> models
+              </>
+            }
             description="Choose the model that fits your stage, budget and roadmap. We'll recommend one honestly during discovery."
           />
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
+          <div className="mt-16 grid gap-x-10 md:grid-cols-3">
             {engagementModels.map((m, i) => (
-              <div key={m.title} className="rounded-2xl border border-border bg-background/60 p-8">
-                <span className="font-mono text-sm text-primary">0{i + 1}</span>
-                <h3 className="mt-4 text-xl font-semibold tracking-tight">{m.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{m.description}</p>
+              <div key={m.title} className="border-t border-foreground/80 pt-6 pb-10">
+                <span className="font-serif text-5xl italic text-signal">0{i + 1}</span>
+                <h3 className="mt-8 text-2xl font-medium tracking-[-0.03em]">{m.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{m.description}</p>
               </div>
             ))}
           </div>
         </Container>
       </Section>
 
-      <CtaBand title="Not sure which service you need?" description="Tell us about the problem you're solving. We'll recommend the right approach, even if it's a smaller scope than you expected." />
+      <CtaBand eyebrow="Not sure which service you need?" title={<>Tell us the <em>problem.</em></>} />
     </>
   );
 }

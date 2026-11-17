@@ -14,48 +14,34 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: 80,
-          background:
-            "radial-gradient(circle at 20% 0%, rgba(79,124,255,0.35), transparent 55%), radial-gradient(circle at 100% 100%, rgba(56,198,224,0.18), transparent 50%), #0b0d14",
-          color: "#f4f5f8",
+          padding: 72,
+          background: "#F3F1EC",
+          color: "#0E0E0D",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
-            style={{
-              width: 64,
-              height: 64,
-              borderRadius: 18,
-              background: "linear-gradient(135deg, #4f7cff, #38c6e0)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 40,
-              fontWeight: 700,
-            }}
-          >
-            T
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+            <svg width="64" height="64" viewBox="0 0 32 32">
+              <rect width="32" height="32" rx="8" fill="#0E0E0D" />
+              <path d="M7.5 8h17v4.6h-6.2V24.5h-4.6V12.6H7.5z" fill="#F3F1EC" />
+              <rect x="20.2" y="19.9" width="4.3" height="4.6" rx="0.8" fill="#FF4F1A" />
+            </svg>
+            <div style={{ fontSize: 40, fontWeight: 700, letterSpacing: -1.5 }}>Terviq</div>
           </div>
-          <div style={{ fontSize: 34, fontWeight: 600 }}>Terviq Technologies</div>
+          <div style={{ fontSize: 20, color: "#5F5B54", letterSpacing: 2 }}>SOFTWARE DEVELOPMENT AGENCY</div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              fontSize: 76,
-              fontWeight: 700,
-              lineHeight: 1.05,
-              letterSpacing: -2,
-            }}
-          >
-            <span>Engineering products.</span>
-            <span>Delivering progress.</span>
-          </div>
-          <div style={{ fontSize: 30, color: "#a3a9bb" }}>
-            SaaS · Backend · AI · Full-Stack Development
-          </div>
+
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 108, fontWeight: 700, lineHeight: 0.98, letterSpacing: -5 }}>
+          <span>Engineering products.</span>
+          <span style={{ display: "flex" }}>
+            Delivering progress<span style={{ color: "#FF4F1A" }}>.</span>
+          </span>
+        </div>
+
+        <div style={{ display: "flex", justifyContent: "space-between", borderTop: "2px solid #0E0E0D", paddingTop: 22, fontSize: 24, color: "#5F5B54" }}>
+          <span>SaaS · AI · Backend · Full-Stack · Payments</span>
+          <span>US · UK · EU · CA · AU · NZ</span>
         </div>
       </div>
     ),

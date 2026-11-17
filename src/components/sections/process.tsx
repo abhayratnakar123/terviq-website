@@ -1,41 +1,44 @@
 import { Container, Section } from "@/components/layout/container";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { processSteps } from "@/lib/content/company";
+import { cn } from "@/lib/utils";
 
-export function Process({ className }: { className?: string }) {
+export function Process({ className, index = "06" }: { className?: string; index?: string }) {
   return (
-    <Section className={className}>
+    <Section className={cn("border-t border-border", className)}>
       <Container>
-        <SectionHeading
-          align="center"
-          eyebrow="Our development process"
-          title="Discover → Plan → Build → Deliver"
-          description="A clear, collaborative process that keeps scope, timelines and quality under control from the first conversation to launch and beyond."
-        />
-
-        <ol className="relative mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {/* connecting line on desktop */}
-          <div
-            aria-hidden="true"
-            className="absolute top-[34px] right-[12%] left-[12%] hidden h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent lg:block"
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <SectionHeading
+            index={index}
+            label="Our development process"
+            title={
+              <>
+                Discover, plan, build, <em>deliver</em>
+              </>
+            }
           />
-          {processSteps.map(({ step, title, icon: Icon, description, outputs }) => (
-            <li
-              key={step}
-              className="relative flex flex-col rounded-2xl border border-border bg-card/40 p-7"
-            >
-              <div className="flex items-center justify-between">
-                <span className="relative grid size-11 place-items-center rounded-xl border border-primary/30 bg-background text-primary">
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-                <span className="font-mono text-sm text-muted-foreground">{step}</span>
+          <p className="max-w-sm text-muted-foreground lg:text-right">
+            A clear, collaborative process that keeps scope, timelines and quality under control.
+          </p>
+        </div>
+
+        <ol className="mt-16 grid gap-px overflow-hidden border-t border-foreground md:grid-cols-2 lg:grid-cols-4">
+          {processSteps.map(({ step, title, description, outputs }, i) => (
+            <li key={step} className="relative border-b border-border pt-8 pb-10 md:pr-8 lg:border-b-0 lg:[&:not(:last-child)]:border-r lg:[&:not(:first-child)]:pl-8">
+              <div className="flex items-baseline justify-between">
+                <span className="font-serif text-7xl leading-none italic">{step}</span>
+                {i < processSteps.length - 1 && (
+                  <span className="hidden font-mono text-sm text-muted-foreground lg:block" aria-hidden="true">
+                    →
+                  </span>
+                )}
               </div>
-              <h3 className="mt-6 text-xl font-semibold tracking-tight">{title}</h3>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{description}</p>
-              <ul className="mt-6 space-y-2 border-t border-border pt-5">
+              <h3 className="mt-10 text-3xl font-medium tracking-[-0.035em]">{title}</h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{description}</p>
+              <ul className="mt-8 space-y-2">
                 {outputs.map((o) => (
-                  <li key={o} className="flex items-center gap-2.5 text-sm text-foreground/80">
-                    <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+                  <li key={o} className="flex items-center gap-3 text-sm">
+                    <span className="size-1.5 rounded-[2px] bg-signal" aria-hidden="true" />
                     {o}
                   </li>
                 ))}

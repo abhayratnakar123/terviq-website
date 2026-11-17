@@ -88,7 +88,7 @@ export function ContactForm() {
             name="consent"
             required
             aria-invalid={!!errors.consent}
-            className="mt-0.5 size-4 shrink-0 rounded border-input accent-[oklch(0.65_0.19_262)]"
+            className="mt-0.5 size-4 shrink-0 rounded border-input accent-[#0e0e0d]"
           />
           <span>
             I agree that Terviq Technologies may use the details I provide to respond to my

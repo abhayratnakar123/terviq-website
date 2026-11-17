@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Container, Section } from "@/components/layout/container";
 import { CtaBand } from "@/components/sections/cta-band";
+import { ProjectVisual } from "@/components/work/project-visual";
 import { getProject, publishedProjects } from "@/lib/content/projects";
 
 export function generateStaticParams() {
@@ -33,32 +34,35 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border pt-36 pb-20 sm:pt-44">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="bg-grid mask-fade-b absolute inset-0" />
-          <div className="absolute -top-48 left-1/2 h-[480px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,oklch(0.65_0.19_262/0.22),transparent)] blur-2xl" />
-        </div>
-        <Container className="relative">
-          <Link href="/work" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="size-4" /> All work
-          </Link>
-          <p className="mt-8 font-mono text-xs tracking-[0.18em] text-primary uppercase">Case study · {project.category}</p>
-          <h1 className="mt-4 text-5xl font-semibold tracking-tight sm:text-7xl">{project.name}</h1>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground sm:text-xl">{project.summary}</p>
+      <section className="grain overflow-hidden pt-32 sm:pt-40">
+        <Container>
+          <div className="flex items-center justify-between gap-6 border-b border-border pb-5">
+            <Link href="/work" className="label inline-flex items-center gap-2 hover:text-foreground">
+              <ArrowLeft className="size-3.5" /> All work
+            </Link>
+            <p className="label">(Case study {String(index + 1).padStart(2, "0")})</p>
+          </div>
 
-          <dl className="mt-12 grid gap-8 border-t border-border pt-8 sm:grid-cols-2">
-            <div>
-              <dt className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">Our scope</dt>
+          <h1 className="display mt-10 animate-rise text-[clamp(3.5rem,13vw,12rem)] sm:mt-14">
+            {project.name}
+            <span className="text-signal">.</span>
+          </h1>
+
+          <dl className="mt-12 grid animate-rise gap-8 border-t border-border pt-8 [animation-delay:150ms] sm:grid-cols-2 lg:grid-cols-12">
+            <div className="lg:col-span-3">
+              <dt className="label">Category</dt>
+              <dd className="mt-3 text-lg">{project.category}</dd>
+            </div>
+            <div className="lg:col-span-4">
+              <dt className="label">Our scope</dt>
               <dd className="mt-3 flex flex-wrap gap-2">
                 {project.scope.map((s) => (
-                  <Badge key={s} variant="outline">
-                    {s}
-                  </Badge>
+                  <Badge key={s}>{s}</Badge>
                 ))}
               </dd>
             </div>
-            <div>
-              <dt className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">Technology</dt>
+            <div className="sm:col-span-2 lg:col-span-5">
+              <dt className="label">Technology</dt>
               <dd className="mt-3 flex flex-wrap gap-2">
                 {project.stack.map((t) => (
                   <Badge key={t} variant="tech">
@@ -68,71 +72,90 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               </dd>
             </div>
           </dl>
+
+          <ProjectVisual slug={project.slug} className="mt-16 aspect-[4/3] sm:aspect-[21/10]" />
         </Container>
       </section>
 
       <Section>
-        <Container className="grid gap-14 lg:grid-cols-12">
-          <div className="space-y-12 lg:col-span-7">
-            <div>
-              <h2 className="text-2xl font-semibold tracking-tight">Overview</h2>
-              <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">{project.overview}</p>
-            </div>
-            <div>
-              <h2 className="text-2xl font-semibold tracking-tight">The challenge</h2>
-              <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">{project.challenge}</p>
-            </div>
-            <div>
-              <h2 className="text-2xl font-semibold tracking-tight">Our engineering contributions</h2>
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                {project.contributions.map((c) => (
-                  <div key={c.title} className="rounded-2xl border border-border bg-card/40 p-6">
-                    <h3 className="font-semibold tracking-tight">{c.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.detail}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+        <Container className="grid gap-16 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="label">
+              <span className="text-foreground">(01)</span> Overview
+            </p>
+          </div>
+          <div className="lg:col-span-8">
+            <p className="text-2xl leading-snug font-medium tracking-[-0.02em] text-pretty sm:text-3xl">{project.overview}</p>
           </div>
 
-          <aside className="lg:col-span-5">
-            <div className="rounded-3xl border border-border bg-card/50 p-8 lg:sticky lg:top-32">
-              <h2 className="text-sm font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-                Engineering highlights
-              </h2>
-              <ul className="mt-6 space-y-4">
-                {project.engineeringHighlights.map((h) => (
-                  <li key={h} className="flex gap-3">
-                    <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-8 border-t border-border pt-6 text-xs leading-relaxed text-muted-foreground">
-                {project.name} is a product of its respective owner. This case study describes the
-                engineering work we contributed and is shared with permission.
-              </p>
-            </div>
-          </aside>
+          <div className="lg:col-span-4">
+            <p className="label">
+              <span className="text-foreground">(02)</span> The challenge
+            </p>
+          </div>
+          <div className="lg:col-span-8">
+            <p className="text-xl leading-relaxed text-pretty text-muted-foreground">{project.challenge}</p>
+          </div>
+        </Container>
+      </Section>
+
+      <Section className="theme-ink grain">
+        <Container>
+          <p className="label">
+            <span className="text-foreground">(03)</span> Engineering contributions
+          </p>
+          <h2 className="display mt-6 max-w-4xl text-4xl sm:text-6xl">
+            What we <em className="font-serif font-normal italic">engineered</em>
+          </h2>
+          <ol className="mt-16 border-t border-foreground/80">
+            {project.contributions.map((c, i) => (
+              <li key={c.title} className="grid gap-4 border-b border-border py-9 lg:grid-cols-12 lg:gap-8">
+                <span className="font-mono text-sm text-muted-foreground lg:col-span-1">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="text-2xl font-medium tracking-[-0.03em] sm:text-3xl lg:col-span-5">{c.title}</h3>
+                <p className="leading-relaxed text-muted-foreground lg:col-span-6">{c.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </Section>
+
+      <Section>
+        <Container className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="label">
+              <span className="text-foreground">(04)</span> Engineering highlights
+            </p>
+          </div>
+          <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
+            {project.engineeringHighlights.map((h) => (
+              <li key={h} className="flex items-center gap-4 border-b border-border py-5 text-lg">
+                <span className="size-2 shrink-0 rounded-[2px] bg-signal" aria-hidden="true" />
+                {h}
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm text-muted-foreground lg:col-span-8 lg:col-start-5">
+            {project.name} is a product of its respective owner. This case study describes the engineering
+            work we contributed and is shared with permission. Visuals are illustrative.
+          </p>
         </Container>
       </Section>
 
       {next && next.slug !== project.slug && (
-        <Container>
-          <Link
-            href={`/work/${next.slug}`}
-            className="group flex items-center justify-between rounded-3xl border border-border bg-card/40 p-8 transition-colors hover:border-white/20"
-          >
+        <Link href={`/work/${next.slug}`} className="group block border-t border-border">
+          <Container className="flex items-center justify-between gap-6 py-16 sm:py-20">
             <div>
-              <p className="text-sm text-muted-foreground">Next case study</p>
-              <p className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{next.name}</p>
+              <p className="label">Next case study</p>
+              <p className="display mt-4 text-5xl transition-colors group-hover:text-accent-text sm:text-8xl">{next.name}</p>
             </div>
-            <ArrowRight className="size-6 transition-transform group-hover:translate-x-1" />
-          </Link>
-        </Container>
+            <span className="grid size-16 shrink-0 place-items-center rounded-full border border-foreground/30 transition-all duration-500 group-hover:rotate-45 group-hover:border-signal group-hover:bg-signal sm:size-24">
+              <ArrowUpRight className="size-7 sm:size-10" />
+            </span>
+          </Container>
+        </Link>
       )}
 
-      <CtaBand title="Have a complex platform to build?" />
+      <CtaBand eyebrow="Have a complex platform to build?" />
     </>
   );
 }
