@@ -10,8 +10,8 @@ export const siteConfig = {
   positioning: "Your Technology Partner for SaaS Product Development.",
   description:
     "Terviq Technologies is a software development agency building SaaS products, scalable backends, AI-powered features and custom software for startups and technology companies across the US, UK, Europe, Canada, Australia and New Zealand.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://terviq.com",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@terviq.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://terviq.vercel.app",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "terviqtechnologies@gmail.com",
   regions: [
     "United States",
     "United Kingdom",
