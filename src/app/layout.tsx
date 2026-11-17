@@ -3,6 +3,7 @@ import { Instrument_Serif, Inter_Tight, JetBrains_Mono } from "next/font/google"
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -79,6 +80,22 @@ const organizationJsonLd = {
   slogan: siteConfig.tagline,
   description: siteConfig.description,
   email: siteConfig.email,
+  telephone: `+${siteConfig.phone.raw}`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: siteConfig.address.street,
+    addressLocality: siteConfig.address.locality,
+    addressRegion: siteConfig.address.region,
+    postalCode: siteConfig.address.postalCode,
+    addressCountry: siteConfig.address.countryCode,
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    telephone: `+${siteConfig.phone.raw}`,
+    email: siteConfig.email,
+    availableLanguage: ["English"],
+  },
   areaServed: siteConfig.regions,
   knowsAbout: [
     "SaaS Product Development",
@@ -110,6 +127,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <WhatsAppFab />
       </body>
     </html>
   );

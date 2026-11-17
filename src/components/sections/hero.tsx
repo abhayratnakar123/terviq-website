@@ -3,6 +3,8 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { whatsappUrl } from "@/lib/contact-links";
 
 const disciplines = ["SaaS Products", "AI & Automation", "Backend Systems", "Payments & APIs"];
 
@@ -48,6 +50,15 @@ export function Hero() {
                 <Link href="/services">Explore Our Services</Link>
               </Button>
             </div>
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-fit items-center gap-2.5 text-[15px] text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <WhatsAppIcon className="size-4.5 text-[#1fa855]" />
+              Prefer to chat? <span className="underline underline-offset-4">Message us on WhatsApp</span>
+            </a>
           </div>
         </div>
 

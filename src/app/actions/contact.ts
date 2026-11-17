@@ -64,7 +64,8 @@ export async function submitContact(
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: process.env.CONTACT_FROM_EMAIL ?? `Terviq Website <noreply@${new URL(siteConfig.url).hostname}>`,
+        // Resend's shared sender works without a verified domain (delivers to your Resend account email).
+        from: process.env.CONTACT_FROM_EMAIL ?? "Terviq Website <onboarding@resend.dev>",
         to: [process.env.CONTACT_TO_EMAIL ?? siteConfig.email],
         reply_to: data.email,
         subject: `New project enquiry: ${data.projectType} (${data.name})`,

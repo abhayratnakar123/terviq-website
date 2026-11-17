@@ -3,6 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Container } from "@/components/layout/container";
 import { LogoMark } from "@/components/layout/logo";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { addressLines, telUrl, whatsappUrl } from "@/lib/contact-links";
 import { services } from "@/lib/content/services";
 import { navItems, siteConfig } from "@/lib/site";
 
@@ -27,12 +29,27 @@ export function SiteFooter() {
               </span>
             </Link>
           </div>
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="text-xl underline decoration-foreground/30 underline-offset-8 transition-colors hover:decoration-signal sm:text-2xl"
-          >
-            {siteConfig.email}
-          </a>
+          <div className="flex flex-col gap-3 lg:items-end">
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="text-xl break-all underline decoration-foreground/30 underline-offset-8 transition-colors hover:decoration-signal sm:text-2xl"
+            >
+              {siteConfig.email}
+            </a>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-lg">
+              <a href={telUrl} className="hover:text-signal">
+                {siteConfig.phone.display}
+              </a>
+              <a
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:text-signal"
+              >
+                <WhatsAppIcon className="size-4.5 text-[#25D366]" /> WhatsApp
+              </a>
+            </div>
+          </div>
         </div>
 
         <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
@@ -41,6 +58,14 @@ export function SiteFooter() {
               A software development agency building SaaS products, backend systems and AI for
               ambitious businesses worldwide.
             </p>
+            <h2 className="label mt-10">Office</h2>
+            <address className="mt-4 max-w-xs text-[15px] leading-relaxed text-muted-foreground not-italic">
+              {addressLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </address>
           </div>
           <FooterColumn title="Navigate" className="lg:col-span-2">
             {navItems.map((item) => (
