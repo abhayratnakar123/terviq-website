@@ -39,7 +39,8 @@ export default function WorkPage() {
           )}
           <p className="mt-24 border-t border-border pt-8 text-sm text-muted-foreground">
             Product names and trademarks belong to their respective owners. Case studies describe our
-            contributions and are shared with permission. Visuals for platform projects are illustrative.
+            contributions and are shared with permission. Cards for platform projects use illustrations; real
+            screenshots of public pages appear inside the case studies where available.
           </p>
         </Container>
       </Section>

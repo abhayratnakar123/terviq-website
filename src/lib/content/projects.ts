@@ -34,19 +34,20 @@ export const projects: Project[] = [
     name: "RideJoy",
     category: "Travel & Booking Platform",
     summary:
-      "Backend and web platform engineering for an equestrian travel and booking platform connecting riders with hosts, venues and parks.",
+      "Backend and web engineering for an equestrian booking marketplace: cart checkout, Stripe Connect payouts, cancellation policies, park discovery on PostGIS and a full admin console.",
     published: true,
-    scope: ["Backend Engineering", "Payment Integration", "Web Development", "API Integrations"],
+    liveUrl: "https://ridejoy.com/parks",
+    scope: ["Backend Engineering", "Payment Integration", "Full-Stack Web", "API Integrations"],
     stack: [
       "NestJS",
       "TypeScript",
       "PostgreSQL + PostGIS",
-      "Redis",
-      "BullMQ",
+      "Redis + BullMQ",
       "Stripe Connect",
       "Socket.IO",
       "Firebase Cloud Messaging",
       "Next.js",
+      "Cloudinary",
     ],
     overview:
       "RideJoy is an equestrian travel and booking platform that helps riders discover places to stay and ride with their horses, and helps hosts list and manage properties. Our engineering work focused on the platform's backend API and supporting the web experience.",
@@ -98,9 +99,9 @@ export const projects: Project[] = [
     name: "GuardianFlow",
     category: "School Management & Student Safety",
     summary:
-      "Backend engineering for a school dismissal and student safety platform covering pickups, custody rules, real-time alerts and audit trails.",
+      "Backend engineering for a school dismissal and student safety platform: verified handovers, custody rules, emergency reunification, real-time staff coordination and a validated audit trail.",
     published: true,
-    scope: ["Backend Engineering", "Real-time Systems", "Custom Software"],
+    scope: ["Backend Engineering", "Real-time Systems", "Security & Compliance", "Custom Software"],
     stack: [
       "NestJS",
       "TypeScript",
@@ -109,6 +110,7 @@ export const projects: Project[] = [
       "Firebase Cloud Messaging",
       "Swagger / OpenAPI",
       "Jest",
+      "GitHub Actions",
     ],
     overview:
       "GuardianFlow is a school management and student safety platform focused on secure, orderly student dismissal. It helps schools verify who is collecting each student and keep a complete record of every handover. Our work centred on the backend platform.",

@@ -6,7 +6,9 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Container, Section } from "@/components/layout/container";
 import { CtaBand } from "@/components/sections/cta-band";
+import { CaseStudyPage } from "@/components/case-study/case-study-page";
 import { ProjectVisual } from "@/components/work/project-visual";
+import { getCaseStudy } from "@/lib/content/case-studies";
 import { getProject, publishedProjects } from "@/lib/content/projects";
 
 export function generateStaticParams() {
@@ -17,20 +19,24 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
+  const study = getCaseStudy(project.slug);
   return {
     title: `${project.name} Case Study: ${project.category}`,
-    description: project.summary,
+    description: study?.headline ?? project.summary,
     alternates: { canonical: `/work/${project.slug}` },
   };
 }
 
-export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
+export default async function WorkProjectPage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
 
   const index = publishedProjects.findIndex((p) => p.slug === project.slug);
   const next = publishedProjects[(index + 1) % publishedProjects.length];
+
+  const study = getCaseStudy(project.slug);
+  if (study) return <CaseStudyPage project={project} study={study} index={index} next={next} />;
 
   return (
     <>
@@ -160,9 +166,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       {next && next.slug !== project.slug && (
         <Link href={`/work/${next.slug}`} className="group block border-t border-border">
           <Container className="flex items-center justify-between gap-6 py-16 sm:py-20">
-            <div>
+            <div className="min-w-0">
               <p className="label">Next case study</p>
-              <p className="display mt-4 text-5xl transition-colors group-hover:text-accent-text sm:text-8xl">{next.name}</p>
+              <p className="display mt-4 text-4xl break-words transition-colors group-hover:text-accent-text sm:text-8xl">{next.name}</p>
             </div>
             <span className="grid size-16 shrink-0 place-items-center rounded-full border border-foreground/30 transition-all duration-500 group-hover:rotate-45 group-hover:border-signal group-hover:bg-signal sm:size-24">
               <ArrowUpRight className="size-7 sm:size-10" />

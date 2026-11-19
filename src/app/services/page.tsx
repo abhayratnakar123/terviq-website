@@ -10,6 +10,15 @@ import { PageHero } from "@/components/sections/page-hero";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { engagementModels } from "@/lib/content/company";
 import { services } from "@/lib/content/services";
+import { caseStudies } from "@/lib/content/case-studies";
+import { publishedProjects } from "@/lib/content/projects";
+
+/** Published case studies that demonstrate a given service. */
+function workFor(serviceSlug: string) {
+  return publishedProjects.filter((p) =>
+    caseStudies.some((c) => c.slug === p.slug && c.relatedServices.includes(serviceSlug)),
+  );
+}
 
 export const metadata: Metadata = {
   title: "Services: SaaS, AI, Backend & Full-Stack Development",
@@ -94,6 +103,24 @@ export default function ServicesPage() {
                   </li>
                 ))}
               </ul>
+
+              {workFor(service.slug).length > 0 && (
+                <>
+                  <h3 className="label mt-14">See it in practice</h3>
+                  <ul className="mt-5 flex flex-wrap gap-3">
+                    {workFor(service.slug).map((p) => (
+                      <li key={p.slug}>
+                        <Link
+                          href={`/work/${p.slug}`}
+                          className="inline-flex items-center gap-2 rounded-full border border-foreground/25 px-4 py-2 text-[15px] transition-colors hover:border-signal"
+                        >
+                          {p.name} case study <ArrowUpRight className="size-4" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </div>
           </Container>
         </section>
